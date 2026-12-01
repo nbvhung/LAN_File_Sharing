@@ -8,7 +8,7 @@ import java.util.*;
 import vn.edu.lanfileshare.common.model.Messages.*;
 import vn.edu.lanfileshare.common.protocol.*;
 
-/** One strict JSON record per UUID; temporary metadata is never a catalog entry. */
+/** Mỗi UUID có một record JSON được kiểm tra chặt; file metadata tạm không được đưa vào catalog. */
 final class JsonMetadataStore {
     private static final System.Logger LOG = System.getLogger(JsonMetadataStore.class.getName());
     private static final ObjectMapper JSON = new ObjectMapper().enable(JsonParser.Feature.STRICT_DUPLICATE_DETECTION)

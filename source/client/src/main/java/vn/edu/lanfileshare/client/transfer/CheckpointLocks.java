@@ -2,7 +2,10 @@ package vn.edu.lanfileshare.client.transfer;
 
 import java.nio.file.Path;
 
-/** Bounded locks shared by checkpoint readers/writers across service instances in this JVM. */
+/**
+ * Dùng chung một số lượng khóa cố định cho các nơi đọc, ghi checkpoint trong cùng JVM để tránh đụng nhau khi thay
+ * file.
+ */
 final class CheckpointLocks {
     private static final Object[] LOCKS = new Object[64];
     static {

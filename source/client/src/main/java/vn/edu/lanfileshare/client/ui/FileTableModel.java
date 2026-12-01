@@ -4,6 +4,7 @@ import java.util.List;
 import javax.swing.table.AbstractTableModel;
 import vn.edu.lanfileshare.common.model.Messages.FileInfo;
 
+/** Giữ dữ liệu danh sách file cho JTable; giao diện lấy tên, kích thước và ID từ model này. */
 public final class FileTableModel extends AbstractTableModel {
     private static final String[] COLUMN_NAMES = { "File name", "Size (bytes)", "File ID" };
     private static final int SIZE_COLUMN = 1;

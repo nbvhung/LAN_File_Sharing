@@ -12,7 +12,7 @@ import vn.edu.lanfileshare.common.model.Messages.*;
 import vn.edu.lanfileshare.common.protocol.*;
 import vn.edu.lanfileshare.server.storage.FileStorageService;
 
-/** Upload identity and committed prefix persist across sockets, but not server restarts. */
+/** Giữ ID và phần upload đã ghi để tiếp tục khi đổi socket; không khôi phục phiên qua lần restart server. */
 public final class TransferSession implements ManagedTransfer {
     private final UUID transferId = UUID.randomUUID(), fileId = UUID.randomUUID();
     private UUID sessionId;

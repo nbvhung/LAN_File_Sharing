@@ -14,7 +14,7 @@ import vn.edu.lanfileshare.common.io.FileHashes;
 import vn.edu.lanfileshare.common.model.Messages.*;
 import vn.edu.lanfileshare.common.protocol.*;
 
-/** Owns one local download transaction. Server names never participate in local path construction. */
+/** Quản lý file tải dở và checkpoint ở client; tên do server gửi không được dùng để tự ghép đường dẫn lưu. */
 final class DownloadFile implements AutoCloseable {
     private static final ObjectMapper JSON = new ObjectMapper().enable(DeserializationFeature.FAIL_ON_TRAILING_TOKENS)
             .enable(DeserializationFeature.FAIL_ON_MISSING_CREATOR_PROPERTIES)
@@ -180,7 +180,7 @@ final class DownloadFile implements AutoCloseable {
         digest.update(data);
         nextOffset = end;
         prefix = digest.value(part, nextOffset);
-        save(TransferStatus.TRANSFERRING); // Data and local metadata precede ACK.
+        save(TransferStatus.TRANSFERRING); // Ghi xong dữ liệu và checkpoint cục bộ rồi mới gửi ACK.
         return nextOffset;
     }
 
@@ -192,8 +192,9 @@ final class DownloadFile implements AutoCloseable {
             throw new ProtocolException(ErrorCode.HASH_MISMATCH, "Downloaded file failed SHA-256 verification", false);
         if (!destination.getParent().toRealPath().equals(destination.getParent()))
             throw new IOException("Destination directory changed during download");
-        // ATOMIC_MOVE may replace an existing target even without REPLACE_EXISTING on some providers.
-        // A same-directory hard link is an atomic, exclusive publication of the verified bytes.
+        // Trên một số hệ thống file, ATOMIC_MOVE vẫn có thể thay thế file đích dù không yêu cầu REPLACE_EXISTING.
+        // Tạo liên kết cứng trong cùng thư mục để công bố file đã kiểm tra; nếu đích đã tồn tại thì thao tác thất
+        // bại, không ghi đè.
         try {
             Files.createLink(destination, part);
         } catch (UnsupportedOperationException ex) {

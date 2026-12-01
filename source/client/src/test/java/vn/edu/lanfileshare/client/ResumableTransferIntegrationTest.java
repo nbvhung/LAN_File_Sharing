@@ -208,7 +208,8 @@ class ResumableTransferIntegrationTest {
             running.detached(failure.transferId());
             assertFalse(Files.exists(target));
             var sender = running.transfers().sessions().snapshot(failure.transferId());
-            assertEquals(boundary - 65536, sender.nextOffset()); // Last client ACK was intentionally lost.
+            assertEquals(boundary - 65536, sender.nextOffset()); // Cố tình làm mất ACK cuối của client để kiểm tra
+            // resume theo offset bên nhận.
             long before = running.server().metrics().sentDataBytes();
             assertEquals(boundary, before);
             ResumeResult<DownloadResult> resumed = service.resumeDownload(failure.transferId(), failure.checkpoint(),

@@ -5,6 +5,9 @@ import java.nio.file.Path;
 import java.util.UUID;
 import vn.edu.lanfileshare.common.model.Messages.FileInfo;
 
-/** A verified local file; COMPLETE has been sent to the server (v1 has no reply to COMPLETE). */
+/**
+ * Kết quả tải đã được kiểm tra và đã gửi COMPLETE cho server; giao thức v1 không có phản hồi riêng cho COMPLETE
+ * này.
+ */
 public record DownloadResult(UUID transferId, FileInfo file, Path destination, Duration elapsedTime) {
 }

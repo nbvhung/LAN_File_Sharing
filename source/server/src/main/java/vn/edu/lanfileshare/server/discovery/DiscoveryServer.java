@@ -7,7 +7,7 @@ import java.net.InetSocketAddress;
 import java.net.SocketException;
 import vn.edu.lanfileshare.common.protocol.DiscoveryProtocol;
 
-/** Independent, single-use UDP responder. Malformed packets never produce a response. */
+/** Trả lời discovery bằng UDP độc lập với TCP; mỗi đối tượng chỉ khởi chạy một lần và bỏ qua gói sai định dạng. */
 public final class DiscoveryServer implements AutoCloseable {
     private static final System.Logger LOG = System.getLogger(DiscoveryServer.class.getName());
     private final DatagramSocket socket;
@@ -44,7 +44,7 @@ public final class DiscoveryServer implements AutoCloseable {
 
     private void receive() {
         LOG.log(System.Logger.Level.INFO, "action=discovery-start udpPort=" + port() + " tcpPort=" + tcpPort);
-        // The extra byte detects a datagram exceeding the contract, even if the OS truncates it.
+        // Chừa thêm một byte để nhận ra gói vượt giới hạn, kể cả khi hệ điều hành cắt ngắn dữ liệu nhận.
         byte[] buffer = new byte[DiscoveryProtocol.MAX_PACKET_BYTES + 1];
         try {
             while (!socket.isClosed()) {

@@ -14,7 +14,7 @@ foreach ($artifact in @('jackson-databind','jackson-core','jackson-annotations')
 }
 Push-Location -LiteralPath $projectDir
 try {
-    # Relative paths avoid Windows command-line encoding problems with accented folders.
+    # Dùng đường dẫn tương đối để Windows không làm sai chữ có dấu trong đường dẫn khi gọi Java.
     $relativeJars = @('source/server/target/server-0.1.0-SNAPSHOT.jar', 'source/common/target/common-0.1.0-SNAPSHOT.jar')
     foreach ($artifact in @('jackson-databind','jackson-core','jackson-annotations')) {
         $relativeJars += ".m2/repository/com/fasterxml/jackson/core/$artifact/2.18.3/$artifact-2.18.3.jar"

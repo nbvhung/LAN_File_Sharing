@@ -20,7 +20,7 @@ import vn.edu.lanfileshare.server.network.*;
 import vn.edu.lanfileshare.server.storage.*;
 import vn.edu.lanfileshare.server.transfer.TransferCoordinator;
 
-/** Every discovery reply/request in this suite crosses a real UDP socket. */
+/** Mọi yêu cầu và phản hồi discovery trong nhóm test này đều đi qua socket UDP thật. */
 class DiscoveryIntegrationTest {
     private static final InetAddress LOOPBACK = InetAddress.getLoopbackAddress();
     @TempDir Path root;

@@ -7,7 +7,10 @@ import java.nio.file.*;
 import java.security.*;
 import java.util.HexFormat;
 
-/** Bounded-memory SHA-256. Channel overload consumes from its current position and does not close it. */
+/**
+ * Tính SHA-256 bằng bộ đệm nhỏ; bản nhận FileChannel đọc từ vị trí hiện tại và không đóng kênh do bên gọi truyền
+ * vào.
+ */
 public final class FileHashes {
     private FileHashes() {
     }

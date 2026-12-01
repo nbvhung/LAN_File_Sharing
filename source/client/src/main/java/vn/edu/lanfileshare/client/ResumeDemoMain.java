@@ -7,7 +7,7 @@ import vn.edu.lanfileshare.client.network.TcpClient;
 import vn.edu.lanfileshare.client.transfer.*;
 import vn.edu.lanfileshare.common.io.FileHashes;
 
-/** Real TCP demo: intentionally close this client's socket at committed boundaries, then resume. */
+/** Demo bằng TCP thật: chủ động đóng socket sau một phần đã ghi rồi nối lại để truyền tiếp. */
 public final class ResumeDemoMain {
     private ResumeDemoMain() {
     }

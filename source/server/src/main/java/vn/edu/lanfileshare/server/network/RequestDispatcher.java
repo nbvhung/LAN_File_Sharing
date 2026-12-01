@@ -8,6 +8,7 @@ import vn.edu.lanfileshare.common.protocol.*;
 import vn.edu.lanfileshare.server.storage.FileCatalog;
 import vn.edu.lanfileshare.server.transfer.TransferService;
 
+/** Nhận frame hợp lệ từ phiên TCP, tự xử lý LIST_FILES và chuyển các yêu cầu truyền file cho TransferService. */
 public final class RequestDispatcher {
     private static final System.Logger LOG = System.getLogger(RequestDispatcher.class.getName());
     private final FileCatalog catalog;

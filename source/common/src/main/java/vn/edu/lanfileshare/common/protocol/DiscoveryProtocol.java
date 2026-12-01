@@ -5,7 +5,7 @@ import java.util.Optional;
 import java.util.OptionalInt;
 import java.util.regex.Pattern;
 
-/** UDP discovery defaults and wire prefixes from docs/protocol.md. */
+/** Giữ cổng mặc định và định dạng gói UDP tìm server theo docs/protocol.md. */
 public final class DiscoveryProtocol {
     public static final int DEFAULT_TCP_PORT = 49000;
     public static final int DEFAULT_UDP_PORT = 49001;

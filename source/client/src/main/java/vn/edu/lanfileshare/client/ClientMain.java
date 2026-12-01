@@ -3,7 +3,7 @@ package vn.edu.lanfileshare.client;
 import vn.edu.lanfileshare.client.network.TcpClient;
 import vn.edu.lanfileshare.common.protocol.DiscoveryProtocol;
 
-/** Headless LIST_FILES demo; no Swing or file transfer. */
+/** Chạy LIST_FILES bằng dòng lệnh, không mở giao diện Swing và không truyền file. */
 public final class ClientMain {
     private ClientMain() {
     }

@@ -7,7 +7,10 @@ import java.nio.file.*;
 import java.security.*;
 import java.util.HexFormat;
 
-/** Streaming prefix integrity, with a bounded-memory fallback for providers without digest cloning. */
+/**
+ * Kiểm tra hash của phần file đã ghi bằng cách đọc từng đoạn; nếu không sao chép được trạng thái bộ hash thì đọc
+ * lại prefix với bộ đệm giới hạn.
+ */
 public final class PrefixHash {
     private final MessageDigest digest;
 

@@ -5,7 +5,7 @@ import java.util.UUID;
 import vn.edu.lanfileshare.client.network.TcpClient;
 import vn.edu.lanfileshare.client.transfer.*;
 
-/** ResumeDownloadMain <transferId> <checkpointFile> <host> <port>. */
+/** Tiếp tục tải bằng dòng lệnh: ResumeDownloadMain <transferId> <checkpointFile> <host> <port>. */
 public final class ResumeDownloadMain {
     private ResumeDownloadMain() {
     }

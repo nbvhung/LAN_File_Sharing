@@ -5,7 +5,7 @@ import java.util.UUID;
 import vn.edu.lanfileshare.client.network.TcpClient;
 import vn.edu.lanfileshare.client.transfer.*;
 
-/** DownloadMain <fileId> <destinationFile> [host] [port]. */
+/** Tải file qua dòng lệnh: DownloadMain <fileId> <destinationFile> [host] [port]. */
 public final class DownloadMain {
     private DownloadMain() {
     }

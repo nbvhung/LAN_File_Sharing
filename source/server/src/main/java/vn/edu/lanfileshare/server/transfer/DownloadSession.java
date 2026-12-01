@@ -8,7 +8,7 @@ import vn.edu.lanfileshare.common.error.ErrorCode;
 import vn.edu.lanfileshare.common.model.Messages.*;
 import vn.edu.lanfileshare.common.protocol.*;
 
-/** One open verified source, at most one unacknowledged chunk, no socket reads. */
+/** Giữ một kênh đọc file nguồn đã kiểm tra và nhiều nhất một chunk chưa được ACK; không trực tiếp đọc socket. */
 public final class DownloadSession implements ManagedTransfer {
     private final UUID transferId = UUID.randomUUID();
     private UUID sessionId, requestId;

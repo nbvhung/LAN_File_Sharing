@@ -2,7 +2,7 @@ package vn.edu.lanfileshare.server.storage;
 
 import java.nio.file.Path;
 
-/** Local-only seeding tool for demos before TCP upload exists. */
+/** Công cụ nhập file có sẵn trên máy server vào storage để chuẩn bị demo; không gửi file qua TCP. */
 public final class StorageMain {
     private StorageMain() {
     }

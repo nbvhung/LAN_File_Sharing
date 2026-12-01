@@ -6,6 +6,7 @@ import java.time.format.DateTimeFormatter;
 import javax.swing.*;
 import javax.swing.text.BadLocationException;
 
+/** Hiển thị các thông báo hoạt động, tự cuộn tới mục mới và giới hạn số dòng để không giữ log vô hạn. */
 public final class LogPanel extends JPanel {
     private static final DateTimeFormatter TIME_FORMAT = DateTimeFormatter.ofPattern("HH:mm:ss");
     private static final int MAX_LINES = 1000;

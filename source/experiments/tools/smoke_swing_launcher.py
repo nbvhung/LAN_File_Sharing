@@ -1,4 +1,4 @@
-"""Launch and close only the Swing process created for this smoke check."""
+"""Mở GUI bằng launcher rồi kiểm tra cửa sổ; chỉ yêu cầu đóng hoặc dừng đúng tiến trình Swing do lượt kiểm tra này tạo."""
 import base64,json,subprocess,time
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[3]

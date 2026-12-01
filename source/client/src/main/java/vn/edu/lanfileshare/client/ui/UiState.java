@@ -1,5 +1,6 @@
 package vn.edu.lanfileshare.client.ui;
 
+/** Các trạng thái giao diện dùng để hiển thị thông báo và bật hoặc tắt nút theo công việc đang chạy. */
 public enum UiState {
     DISCONNECTED, DISCOVERING, CONNECTING, CONNECTED, UPLOADING, DOWNLOADING, VERIFYING, INTERRUPTED, RESUMING, COMPLETED, FAILED;
 

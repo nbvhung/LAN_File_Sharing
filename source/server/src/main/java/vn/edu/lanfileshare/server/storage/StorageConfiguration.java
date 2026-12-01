@@ -3,7 +3,7 @@ package vn.edu.lanfileshare.server.storage;
 import java.io.IOException;
 import java.nio.file.*;
 
-/** Server-owned runtime directories. Relative paths resolve against the process working directory. */
+/** Cấu hình các thư mục dữ liệu của server; đường dẫn tương đối tính từ thư mục chạy chương trình. */
 public record StorageConfiguration(Path root) {
     public StorageConfiguration {
         root = root.toAbsolutePath().normalize();

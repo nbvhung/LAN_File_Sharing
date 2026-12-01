@@ -23,7 +23,7 @@ import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicBoolean;
 import vn.edu.lanfileshare.common.protocol.DiscoveryProtocol;
 
-/** Bounded synchronous discovery only. This class never opens a TCP connection. */
+/** Tìm server qua UDP với thời gian chờ có giới hạn; lớp này không mở kết nối TCP. */
 public final class DiscoveryClient implements AutoCloseable {
     private static final System.Logger LOG = System.getLogger(DiscoveryClient.class.getName());
     private final DiscoveryOptions options;
@@ -48,7 +48,7 @@ public final class DiscoveryClient implements AutoCloseable {
         return discover(BroadcastTargets.forPort(udpPort));
     }
 
-    /** Explicit targets support localhost diagnostics and independently configured discovery ports. */
+    /** Có thể chỉ định địa chỉ đích để thử trên localhost hoặc dùng cổng UDP khác mặc định. */
     public List<DiscoveredServer> discover(List<DiscoveryTarget> destinations) throws IOException {
         List<DiscoveryTarget> targets = List.copyOf(new LinkedHashSet<>(destinations));
         if (targets.isEmpty()) {
@@ -61,7 +61,7 @@ public final class DiscoveryClient implements AutoCloseable {
             checkOpen();
             Map<InetAddress, DatagramSocket> sockets = openSockets(targets);
             Set<DiscoveredServer> found = new LinkedHashSet<>();
-            // One receive buffer per search; a sentinel byte catches oversized/truncated datagrams.
+            // Dùng lại một bộ đệm cho cả lượt tìm; chừa thêm một byte để phát hiện gói vượt kích thước cho phép.
             byte[] buffer = new byte[DiscoveryProtocol.MAX_PACKET_BYTES + 1];
             for (int attempt = 0; attempt < options.attempts(); attempt++) {
                 checkOpen();
@@ -80,7 +80,7 @@ public final class DiscoveryClient implements AutoCloseable {
                     if (remaining <= 0) {
                         break;
                     }
-                    // Round-robin polling shares ONE attempt deadline across every interface.
+                    // Lần lượt kiểm tra các card mạng, nhưng tất cả cùng dùng một mốc hết hạn cho mỗi lần thử.
                     socket.setSoTimeout((int) Math.max(1, Math.min(20,
                             TimeUnit.NANOSECONDS.toMillis(remaining))));
                     DatagramPacket packet = new DatagramPacket(buffer, buffer.length);
@@ -93,7 +93,7 @@ public final class DiscoveryClient implements AutoCloseable {
                             found.add(new DiscoveredServer(packet.getAddress(), port.getAsInt()));
                         }
                     } catch (SocketTimeoutException ex) {
-                        // No reply in this short polling slice. The absolute attempt deadline is unchanged.
+                        // Hết khoảng chờ ngắn của socket này thì thử tiếp; không gia hạn thời gian tìm ban đầu.
                     }
                 }
             }
@@ -168,7 +168,7 @@ public final class DiscoveryClient implements AutoCloseable {
         }
     }
 
-    /** May be called by another thread to cancel a receive; the instance cannot be reused after close. */
+    /** Luồng khác có thể gọi close để hủy lúc đang chờ UDP; đối tượng đã đóng thì không dùng lại. */
     @Override
     public void close() {
         closed.set(true);

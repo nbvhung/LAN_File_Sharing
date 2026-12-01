@@ -4,7 +4,10 @@ import java.nio.ByteBuffer;
 import java.nio.charset.*;
 import java.util.Base64;
 
-/** Optional ASCII transport used only by local PowerShell launchers, never on TCP. */
+/**
+ * Chỉ mã hóa tham số dòng lệnh khi gọi Java từ PowerShell để giữ chữ có dấu; không dùng cách này trên giao thức
+ * TCP.
+ */
 public final class CliArguments {
     private CliArguments() {
     }

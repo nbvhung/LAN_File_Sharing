@@ -1,4 +1,4 @@
-"""Read-only evidence collection and a fresh-output offline build. Run from repository root."""
+"""Tạo bản sao source chưa có target, build offline và chạy các launcher để kiểm chứng. Chạy công cụ từ thư mục gốc; kết quả được ghi vào runtime và statics/results."""
 import csv, hashlib, json, os, shutil, subprocess, sys, tempfile, time, xml.etree.ElementTree as ET
 from pathlib import Path
 from datetime import datetime, timezone
@@ -48,7 +48,7 @@ classes=list((stage/"source").glob("*/target/classes/**/*.class"))
 evidence["bytecodeMajorVersions"]=sorted(set(int.from_bytes(f.read_bytes()[6:8],"big") for f in classes))
 evidence["packagedModules"]=[p.parent.parent.name for p in (stage/"source").glob("*/target/*-SNAPSHOT.jar")]
 if code==0:
-    # Launchers use the same relative cache layout as build.ps1. Copy only their three runtime dependencies.
+    # Launcher dùng cấu trúc cache giống build.ps1; chỉ chép ba thư viện Jackson cần khi chạy ứng dụng.
     for artifact in ("jackson-databind","jackson-core","jackson-annotations"):
         rel=Path("com/fasterxml/jackson/core")/artifact/"2.18.3"/(artifact+"-2.18.3.jar")
         dst=stage/".m2/repository"/rel; dst.parent.mkdir(parents=True,exist_ok=True); shutil.copy2(ROOT/".m2/repository"/rel,dst)
@@ -78,7 +78,7 @@ if code==0:
             evidence["roundTripSha256Verified"]=hashlib.file_digest(payload.open("rb"),"sha256").digest()==hashlib.file_digest((stage/"runtime/download.bin").open("rb"),"sha256").digest()
         run("phase10-resume",ps+["run-resume-demo.ps1","-LocalFile","runtime/input.bin","-Destination","runtime/resumed.bin","-Port",str(tcp)])
     finally:
-        # Persist results before cleanup; some managed Windows sessions disallow taskkill /T.
+        # Lưu kết quả trước khi dọn process để không mất bằng chứng nếu môi trường Windows chặn lệnh dừng tiến trình.
         evidence["instructionSha256"] = hashlib.sha256((ROOT/"INSTRUCTION.md").read_bytes()).hexdigest()
         (OUT/"phase10-validation.json").write_text(json.dumps(evidence,ensure_ascii=False,indent=2),encoding="utf-8")
         ids = subprocess.run(["powershell.exe", "-NoProfile", "-Command",

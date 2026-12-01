@@ -3,6 +3,7 @@ package vn.edu.lanfileshare.client.network;
 import java.io.*;
 import java.net.SocketException;
 
+/** Phân biệt lỗi mất kết nối có thể giữ tiến độ với lỗi dữ liệu hoặc giao thức khiến lần truyền thất bại. */
 public final class TransferFailures {
     private TransferFailures() {
     }

@@ -155,7 +155,8 @@ class UploadIntegrationTest {
                 assertEquals(Files.size(source), event.totalBytes());
                 assertTrue(event.bytesPerSecond() >= 0);
             }
-            assertEquals(List.of(result.file()), client.listFiles().files()); // Same connection after COMPLETE.
+            assertEquals(List.of(result.file()), client.listFiles().files()); // Sau COMPLETE vẫn lấy được danh sách bằng
+            // cùng kết nối.
         }
     }
 
@@ -273,7 +274,7 @@ class UploadIntegrationTest {
             assertTrue(catalog.listFiles().isEmpty());
             assertFalse(Files.exists(storage.completedPath(peer.ready.fileId())));
             peer.chunk(0, new byte[] { 9, 9, 9 });
-            peer.ack(3); // Duplicate is ignored, including its bytes.
+            peer.ack(3); // Chunk lặp được bỏ qua, không ghi thêm các byte của nó lần nữa.
             assertEquals(3, Files.size(storage.partPath(peer.ready.transferId())));
             peer.chunk(2, new byte[] { 2, 3 });
             peer.error(ErrorCode.OFFSET_MISMATCH);
@@ -310,7 +311,7 @@ class UploadIntegrationTest {
             snapshot = new TransferStateStore(storage.configuration()).read(transferId);
             if (snapshot.state() == expected)
                 return snapshot;
-            Thread.sleep(10); // Test condition polling, not upload progress simulation.
+            Thread.sleep(10); // Chờ điều kiện test thay đổi, không phải giả lập tiến độ upload.
         } while (System.nanoTime() < deadline);
         fail("Expected " + expected + " but found " + snapshot.state());
         return snapshot;

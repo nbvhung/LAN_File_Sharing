@@ -11,7 +11,7 @@ import vn.edu.lanfileshare.common.io.FileHashes;
 import vn.edu.lanfileshare.common.model.Messages.*;
 import vn.edu.lanfileshare.common.protocol.*;
 
-/** Stop-and-wait v1 upload. One open source handle and one 64 KiB chunk buffer. */
+/** Upload v1 gửi một chunk rồi chờ ACK; giữ một kênh đọc file nguồn và bộ đệm chunk tối đa 64 KiB. */
 public final class UploadService {
     public static final long DEFAULT_MAX_FILE_BYTES = 1L << 30;
     private final TcpClient client;
@@ -38,6 +38,7 @@ public final class UploadService {
         this.checkpoints = Objects.requireNonNull(checkpoints);
     }
 
+    /** Kiểm tra và hash file nguồn, gửi từng chunk rồi chờ server xác nhận file hoàn tất. */
     public TransferResult uploadFile(Path localFile, ProgressListener<UploadProgress> listener) throws IOException {
         Objects.requireNonNull(localFile);
         Objects.requireNonNull(listener);
@@ -53,6 +54,7 @@ public final class UploadService {
             String hash = FileHashes.sha256(source);
             if (source.position() != size || source.size() != size)
                 throw new IOException("Source changed while hashing");
+            // Hash đã đọc hết kênh nguồn; quay về đầu file trước khi dùng lại kênh đó để upload.
             source.position(0);
             UUID requestId = UUID.randomUUID();
             UploadInit init = new UploadInit(1, requestId, name, size, hash);
@@ -73,6 +75,7 @@ public final class UploadService {
 
     public ResumeResult<TransferResult> resumeUpload(UUID id, Path localFile, ProgressListener<UploadProgress> listener,
             ReconnectPolicy policy) throws IOException {
+        // Dùng checkpoint cũ để hỏi đúng transfer; file nguồn phải còn nguyên kích thước và hash.
         UploadCheckpoint checkpoint = checkpoints.load(id);
         Objects.requireNonNull(listener);
         if (checkpoint.status() == TransferStatus.COMPLETED || checkpoint.status() == TransferStatus.FAILED)
@@ -122,6 +125,7 @@ public final class UploadService {
             if (resumed != null && (!ready.transferId().equals(resumed.transferId())
                     || !ready.fileId().equals(resumed.file().fileId())))
                 throw new IOException("Resume READY identity mismatch");
+            // Server là bên nhận upload nên offset server đã lưu quyết định chỗ tiếp tục đọc file nguồn.
             long offset = ready.nextOffset();
             source.position(offset);
             active = new UploadCheckpoint(1, ready.transferId(),
@@ -141,6 +145,7 @@ public final class UploadService {
                 byte[] data = Arrays.copyOf(buffer.array(), count);
                 connection.send(new Frame(MessageType.FILE_CHUNK,
                         FileChunkCodec.encode(new FileChunk(ready.transferId(), offset, data))));
+                // Chỉ đọc và gửi chunk kế tiếp sau khi server xác nhận đã ghi xong chunk hiện tại.
                 Frame ackFrame = connection.receive(init.requestId());
                 if (ackFrame.type() != MessageType.PROGRESS_ACK)
                     throw new IOException("Expected PROGRESS_ACK");
@@ -156,6 +161,7 @@ public final class UploadService {
             }
             if (source.size() != init.size())
                 throw new IOException("Source size changed during upload");
+            // ACK đủ số byte chưa phải đã qua kiểm tra hash; vẫn phải đợi TRANSFER_COMPLETE của server.
             Frame completion = connection.receive(init.requestId());
             if (completion.type() != MessageType.TRANSFER_COMPLETE)
                 throw new IOException("Expected TRANSFER_COMPLETE");

@@ -44,7 +44,11 @@ Chưa được cung cấp họ tên/MSSV xác thực. Nhóm phải điền trư�
 | TV3 | TCP client và client transfer |
 | TV4 | Swing UI và UDP discovery |
 
-TV1–TV4 là **vai trò kế hoạch**, không khẳng định có bốn sinh viên. Starter quy định tối đa ba sinh viên/nhóm; cần ánh xạ vai trò vào danh sách thật và xác nhận đóng góp. Không quy phần HTTP/benchmark chưa có source thành thành tích đã hoàn thành.
+Nhóm đã xác nhận có **bốn thành viên**. TV1–TV4 là nhãn vai trò để ánh xạ vào tên/MSSV thật và xác nhận đóng góp; không suy đoán danh tính từ tên nhánh hoặc Git author. Không quy phần HTTP/benchmark chưa có source thành thành tích đã hoàn thành.
+
+## Phân công học code để phản biện
+
+Xem [bản chia học cho bốn người](docs/phan-cong-hoc-code.md): thứ tự đọc, file trọng tâm, luồng gọi hàm cụ thể, câu hỏi phản biện và cách phối hợp. [Danh sách đủ 132 file Java](docs/phan-cong-file-code.csv) có cột TV1–TV4 để lọc riêng từng người. Bản chia đã đối chiếu plan gốc và phân công sửa trong AGENTS.md: TV3 học chính TCP client/transfer; TV4 học chính toàn bộ Swing UI và UDP.
 
 ## Công nghệ
 

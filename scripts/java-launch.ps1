@@ -1,4 +1,4 @@
-# ASCII transport for local CLI arguments; preserves Unicode through Windows Java launchers.
+# Mã hóa tham số sang ASCII khi gọi Java từ PowerShell để giữ nguyên đường dẫn và tên file có dấu.
 function Invoke-LanJava {
     param([string] $ClassPath, [string] $MainClass, [string[]] $ApplicationArguments)
     $encoded = foreach ($argument in $ApplicationArguments) {

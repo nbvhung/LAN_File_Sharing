@@ -9,7 +9,7 @@ import vn.edu.lanfileshare.server.discovery.DiscoveryServer;
 import vn.edu.lanfileshare.server.network.*;
 import vn.edu.lanfileshare.server.storage.*;
 
-/** TCP bootstrap with persistent, verified file metadata and upload support. */
+/** Đọc cấu hình và khởi động server TCP, dịch vụ truyền file, catalog lưu trên đĩa và UDP discovery nếu được bật. */
 public final class ServerMain {
     public static void main(String[] args) throws Exception {
         args = vn.edu.lanfileshare.server.cli.CliArguments.decode(args);

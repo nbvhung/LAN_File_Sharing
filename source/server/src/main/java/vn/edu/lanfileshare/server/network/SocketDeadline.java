@@ -4,7 +4,10 @@ import java.io.*;
 import java.net.Socket;
 import java.util.concurrent.*;
 
-/** Absolute frame-read/write deadline; SO_TIMEOUT alone cannot bound slow-drip reads or writes. */
+/**
+ * Giới hạn tổng thời gian đọc hoặc ghi một frame; SO_TIMEOUT riêng lẻ không ngăn được bên gửi cứ nhỏ giọt từng ít
+ * byte.
+ */
 final class SocketDeadline {
     private final Socket socket;
     private final ScheduledExecutorService timer;

@@ -8,7 +8,7 @@ import vn.edu.lanfileshare.client.network.TcpClient;
 import vn.edu.lanfileshare.common.cli.CliArguments;
 import vn.edu.lanfileshare.common.protocol.DiscoveryProtocol;
 
-/** List discoveries; TCP LIST_FILES runs only if the caller explicitly supplies a 1-based server index. */
+/** Liệt kê server tìm thấy; chỉ kết nối TCP và gọi LIST_FILES khi người dùng chọn rõ số thứ tự, bắt đầu từ 1. */
 public final class DiscoveryMain {
     private DiscoveryMain() {
     }

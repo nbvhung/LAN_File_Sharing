@@ -4,6 +4,7 @@ import java.nio.ByteBuffer;
 import java.util.UUID;
 import java.io.IOException;
 
+/** Đóng gói và đọc chunk nhị phân: UUID 16 byte, offset 8 byte, độ dài 4 byte rồi đến nội dung file. */
 public final class FileChunkCodec {
     private FileChunkCodec() {
     }

@@ -55,15 +55,15 @@ class RobustnessTest {
                     try {
                         socket.getOutputStream().write(1);
                     } catch (IOException ignored) {
-                        /* peer deadline closed socket */}
+                        /* Socket đã bị đóng vì hết thời gian chờ. */}
                 }, 0, 50, TimeUnit.MILLISECONDS);
                 try {
                     long started = System.nanoTime();
                     try {
                         assertEquals(-1, socket.getInputStream().read());
                     } catch (SocketException reset) {
-                        // Windows may reset a socket closed with unread inbound bytes.
-                        // A read timeout is not a SocketException and must still fail.
+                        // Windows có thể báo reset khi đóng socket vẫn còn dữ liệu chưa đọc.
+                        // Read timeout không phải SocketException nên vẫn phải làm test thất bại.
                         assertFalse(socket.isClosed());
                     }
                     assertTrue(System.nanoTime() - started < TimeUnit.SECONDS.toNanos(2));

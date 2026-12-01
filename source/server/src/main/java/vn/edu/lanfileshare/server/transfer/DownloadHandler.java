@@ -9,7 +9,10 @@ import vn.edu.lanfileshare.common.protocol.*;
 import vn.edu.lanfileshare.server.network.SessionContext;
 import vn.edu.lanfileshare.server.storage.*;
 
-/** Sends chunks only in response to an exact ACK; consumes client COMPLETE/ERROR without extra wire replies. */
+/**
+ * Chỉ gửi chunk khi nhận ACK đúng offset; xử lý COMPLETE hoặc ERROR từ client mà không gửi thêm phản hồi
+ * completion.
+ */
 public final class DownloadHandler implements TransferService, AutoCloseable {
     private static final System.Logger LOG = System.getLogger(DownloadHandler.class.getName());
     private final FileStorageService storage;
@@ -157,7 +160,7 @@ public final class DownloadHandler implements TransferService, AutoCloseable {
         session.send(ControlCodec.encode(MessageType.TRANSFER_READY,
                 new TransferReady(1, state.requestId(), state.transferId(), Direction.DOWNLOAD, state.fileId(),
                         state.name(), state.size(), state.sha256(), state.nextOffset())));
-        // Absolutely no chunk until the new connection's first ACK supplies receiver's durable offset.
+        // Chờ ACK đầu tiên của kết nối mới báo offset client đã lưu rồi mới gửi chunk tiếp.
     }
 
     private static void error(SessionContext session, UUID requestId, UUID transferId, ErrorCode code, String message)

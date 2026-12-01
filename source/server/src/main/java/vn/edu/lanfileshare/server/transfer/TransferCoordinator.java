@@ -9,7 +9,7 @@ import vn.edu.lanfileshare.common.protocol.*;
 import vn.edu.lanfileshare.server.network.*;
 import vn.edu.lanfileshare.server.storage.*;
 
-/** Routes transfer frames while enforcing one active upload OR download per TCP connection. */
+/** Chuyển frame cho đúng dịch vụ và chỉ cho phép một upload hoặc download hoạt động trên mỗi kết nối TCP. */
 public final class TransferCoordinator implements TransferService, AutoCloseable {
     private final UploadHandler uploads;
     private final DownloadHandler downloads;

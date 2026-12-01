@@ -19,7 +19,7 @@ import vn.edu.lanfileshare.client.discovery.*;
 import vn.edu.lanfileshare.server.storage.*;
 import vn.edu.lanfileshare.server.transfer.*;
 
-/** Real JFrame on an available display. Explicitly skipped in headless CI. */
+/** Mở JFrame thật khi có màn hình; bỏ qua test này nếu môi trường chạy không hỗ trợ giao diện. */
 class DesktopSmokeTest {
     @TempDir
     Path root;
@@ -118,7 +118,8 @@ class DesktopSmokeTest {
                             selected.setSelectedFile(path.toFile());
                             selected.approveSelection();
                         } else
-                            dialog.dispose(); // Acknowledge real success/error message; assertions still require Completed.
+                            dialog.dispose(); // Đóng hộp thoại thông báo thật để test tiếp tục; vẫn phải kiểm tra
+                            // transfer đạt Completed.
                     });
                 }
             };

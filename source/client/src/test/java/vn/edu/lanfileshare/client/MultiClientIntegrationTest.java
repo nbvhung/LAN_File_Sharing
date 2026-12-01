@@ -317,7 +317,7 @@ class MultiClientIntegrationTest {
             assertEquals(1, first.listFiles().files().size() + 1);
             assertEquals(1, r.server.statistics().largestWorkerPool());
             assertTrue(r.server.statistics().rejectedConnections() > 0);
-            // A silent overload peer is closed by the absolute admission deadline.
+            // Client vượt giới hạn mà không gửi yêu cầu sẽ bị đóng khi hết thời gian chờ tiếp nhận.
             try (Socket silent = new Socket("127.0.0.1", r.server.port())) {
                 silent.setSoTimeout(2000);
                 assertEquals(-1, silent.getInputStream().read());

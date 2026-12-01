@@ -6,7 +6,7 @@ import java.util.Set;
 import java.util.concurrent.*;
 import java.util.concurrent.atomic.AtomicBoolean;
 
-/** Bounded connection executor; each connection has exactly one reader. */
+/** Dùng nhóm luồng có giới hạn để xử lý kết nối; mỗi socket chỉ có một nơi đọc dữ liệu. */
 public final class TcpServer implements AutoCloseable {
     private static final System.Logger LOG = System.getLogger(TcpServer.class.getName());
     private final ServerSocket listener;
@@ -71,7 +71,7 @@ public final class TcpServer implements AutoCloseable {
 
     private Thread acceptThread;
 
-    /** Start the accept loop asynchronously. Instances are single-use. */
+    /** Chạy vòng accept ở luồng riêng; đối tượng đã dừng thì không khởi động lại. */
     public synchronized void start() {
         if (closed.get() || acceptThread != null)
             throw new IllegalStateException("Server already started or stopped");
@@ -125,7 +125,7 @@ public final class TcpServer implements AutoCloseable {
         rejected.incrementAndGet();
         rejecting.add(socket);
         try {
-            // Absolute deadline bounds reads AND writes, even slow-drip peers.
+            // Đặt hạn chót cho cả đọc và ghi, kể cả khi client cố kéo dài bằng cách gửi nhỏ giọt.
             var deadline = deadlines.schedule(() -> closeQuietly(socket), 500, TimeUnit.MILLISECONDS);
             try {
                 overload.execute(() -> {

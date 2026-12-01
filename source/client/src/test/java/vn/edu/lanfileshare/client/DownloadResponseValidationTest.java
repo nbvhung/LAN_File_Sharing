@@ -17,7 +17,10 @@ import vn.edu.lanfileshare.common.error.ErrorCode;
 import vn.edu.lanfileshare.common.model.Messages.*;
 import vn.edu.lanfileshare.common.protocol.*;
 
-/** Real adversarial TCP peers supplement, rather than replace, full server upload/download tests. */
+/**
+ * Dùng thêm đầu bên kia TCP cố tình trả dữ liệu sai để kiểm tra client; vẫn giữ các test với server truyền file
+ * thật.
+ */
 class DownloadResponseValidationTest {
     @TempDir
     Path directory;
@@ -89,7 +92,7 @@ class DownloadResponseValidationTest {
                     ProgressAck middle = ControlCodec.decode(FrameCodec.read(socket.getInputStream()),
                             ProgressAck.class);
                     assertEquals(3, middle.nextOffset());
-                    // Checkpoint must already describe committed bytes when ACK arrives.
+                    // Khi ACK đến, checkpoint phải đã ghi nhận đúng số byte bên nhận vừa lưu.
                     try (var entries = Files.list(directory)) {
                         Path metadata = entries.filter(p -> p.toString().endsWith(".part.json")).findFirst()
                                 .orElseThrow();

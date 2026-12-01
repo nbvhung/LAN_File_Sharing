@@ -10,7 +10,7 @@ import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
 
-/** Directed broadcasts are sent from their own interface, including on multihomed hosts. */
+/** Gửi gói broadcast từ đúng card mạng của nó để vẫn tìm được server khi máy có nhiều kết nối mạng. */
 public final class BroadcastTargets {
     private static final System.Logger LOG = System.getLogger(BroadcastTargets.class.getName());
 
@@ -39,7 +39,7 @@ public final class BroadcastTargets {
                 LOG.log(System.Logger.Level.WARNING, "Cannot inspect network interface " + network.getName(), ex);
             }
         }
-        // Additional fallback, never a substitute for the interface-specific directed broadcasts.
+        // Thử thêm địa chỉ broadcast chung; vẫn giữ các lượt gửi riêng theo từng card mạng.
         targets.add(DiscoveryTarget.unicast(InetAddress.getByAddress(new byte[] { -1, -1, -1, -1 }), udpPort));
         return List.copyOf(targets);
     }

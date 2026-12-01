@@ -26,7 +26,11 @@ import vn.edu.lanfileshare.common.error.ErrorCode;
 import vn.edu.lanfileshare.common.model.Messages.Direction;
 import vn.edu.lanfileshare.common.model.Messages.FileInfo;
 
-/** Điều phối kết nối, tìm server và truyền file. EDT giữ trạng thái hiển thị, worker gọi dịch vụ. */
+/**
+ * Nhận thao tác từ cửa sổ và giao việc mạng, hash, truyền file cho luồng nền.
+ * EDT là luồng giao diện của Swing, chỉ cập nhật trạng thái và vẽ kết quả.
+ * Có luồng điều khiển riêng để nút Ngắt hoặc Hủy vẫn xử lý được khi luồng nền đang chờ socket.
+ */
 public final class ClientController implements AutoCloseable {
     private static final long PROGRESS_UPDATE_INTERVAL_NANOS = TimeUnit.MILLISECONDS.toNanos(80);
     private static final System.Logger LOG = System.getLogger(ClientController.class.getName());

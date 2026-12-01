@@ -9,7 +9,10 @@ import vn.edu.lanfileshare.common.protocol.*;
 import vn.edu.lanfileshare.server.network.SessionContext;
 import vn.edu.lanfileshare.server.storage.*;
 
-/** Upload dispatch and stop-and-wait business rules. No resume/download handlers in Phase 3. */
+/**
+ * Nhận yêu cầu upload và chunk, gửi ACK sau mỗi đoạn ghi, rồi kiểm tra và công bố file; phối hợp resume qua
+ * TransferCoordinator.
+ */
 public final class UploadHandler implements TransferService, AutoCloseable {
     public static final long DEFAULT_MAX_FILE_BYTES = 1L << 30;
     private static final System.Logger LOG = System.getLogger(UploadHandler.class.getName());
@@ -147,6 +150,7 @@ public final class UploadHandler implements TransferService, AutoCloseable {
     }
 
     private void finish(SessionContext session, TransferSession transfer) throws IOException {
+        // Không đưa file tải dở vào catalog; chỉ gửi COMPLETE sau khi hash đúng và đăng ký file xong.
         transfer.close();
         TransferSnapshot state = transfer.snapshot();
         try {

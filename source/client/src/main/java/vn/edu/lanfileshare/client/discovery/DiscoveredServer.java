@@ -3,7 +3,7 @@ package vn.edu.lanfileshare.client.discovery;
 import java.net.InetAddress;
 import java.util.Objects;
 
-/** Endpoint identity comes from the UDP packet source and the validated service port. */
+/** Lấy IP từ nơi gửi gói UDP và ghép với cổng TCP đã kiểm tra để xác định server. */
 public record DiscoveredServer(InetAddress address, int tcpPort) {
     public DiscoveredServer {
         Objects.requireNonNull(address, "address");

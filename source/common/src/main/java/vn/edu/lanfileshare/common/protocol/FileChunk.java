@@ -3,6 +3,7 @@ package vn.edu.lanfileshare.common.protocol;
 import java.util.UUID;
 import java.util.Objects;
 
+/** Một đoạn dữ liệu file kèm transferId và vị trí byte; kiểm tra đầu vào để không tạo chunk sai giới hạn. */
 public record FileChunk(UUID transferId, long offset, byte[] data) {
     public FileChunk {
         Objects.requireNonNull(transferId);

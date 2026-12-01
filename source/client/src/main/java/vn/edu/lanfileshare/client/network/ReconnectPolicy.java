@@ -4,7 +4,7 @@ import java.io.*;
 import java.time.Duration;
 import java.util.Objects;
 
-/** Finite exponential backoff. Delay is injectable for deterministic policy tests. */
+/** Thử kết nối lại số lần có giới hạn, tăng dần thời gian chờ; test có thể thay cách chờ để không phải ngủ thật. */
 public record ReconnectPolicy(int maxAttempts, Duration initialBackoff, Duration maxBackoff, Delay delay) {
     @FunctionalInterface
     public interface Delay {

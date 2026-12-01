@@ -100,10 +100,11 @@ class DownloadIntegrationTest {
                 if (event.status() != TransferStatus.COMPLETED)
                     assertTrue(event.percentage() < 100);
             }
-            assertEquals(1, client.listFiles().files().size()); // Barrier: server has processed COMPLETE.
+            assertEquals(1, client.listFiles().files().size()); // Đọc danh sách sau COMPLETE để bảo đảm server đã
+            // xử lý xong thông báo hoàn tất.
             assertEquals(TransferState.COMPLETED,
                     new TransferStateStore(storage.configuration()).read(result.transferId()).state());
-            // Upload remains usable after download on the very same connection.
+            // Kiểm tra vẫn upload được sau download trên chính kết nối vừa dùng.
             new UploadService(client).uploadFile(source, p -> {
             });
             assertEquals(2, client.listFiles().files().size());

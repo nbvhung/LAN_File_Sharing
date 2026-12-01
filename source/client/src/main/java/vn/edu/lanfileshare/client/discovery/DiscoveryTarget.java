@@ -5,7 +5,7 @@ import java.net.InetAddress;
 import java.net.InetSocketAddress;
 import java.util.Objects;
 
-/** A source interface and destination; null localAddress lets the OS select an IPv4 route. */
+/** Gồm card mạng nguồn và địa chỉ đích; localAddress bằng null thì hệ điều hành tự chọn đường đi IPv4. */
 public record DiscoveryTarget(InetAddress localAddress, InetSocketAddress destination) {
     public DiscoveryTarget {
         Objects.requireNonNull(destination, "destination");

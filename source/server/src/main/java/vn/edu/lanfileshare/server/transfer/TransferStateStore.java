@@ -6,7 +6,10 @@ import java.nio.file.*;
 import java.util.UUID;
 import vn.edu.lanfileshare.server.storage.StorageConfiguration;
 
-/** Atomic snapshots after data writes, before ACK. Incomplete snapshots are not catalog metadata. */
+/**
+ * Lưu snapshot bằng thay file nguyên tử sau khi ghi dữ liệu và trước ACK; snapshot không phải record catalog
+ * completed.
+ */
 public final class TransferStateStore {
     private static final ObjectMapper JSON = new ObjectMapper();
     private static final Object[] LOCKS = new Object[64];
@@ -48,9 +51,12 @@ public final class TransferStateStore {
         }
     }
 
-    /** Diagnostic/future-resume input only; Phase 3 does not restore or authorize transfers from it. */
+    /**
+     * Đọc snapshot để kiểm tra trạng thái; chỉ có file JSON này thì chưa thể khôi phục phiên hay quyền resume sau
+     * restart.
+     */
     public TransferSnapshot read(UUID transferId) throws IOException {
-        // Windows cannot replace an open file. Share bounded striped locks across store instances.
+        // Dùng chung các khóa theo nhóm đường dẫn để tránh Windows từ chối thay một file đang được nơi khác đọc.
         synchronized (lock(transferId)) {
             try (var input = Files.newInputStream(configuration.staging().resolve(transferId + ".json"),
                     LinkOption.NOFOLLOW_LINKS)) {

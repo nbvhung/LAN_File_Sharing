@@ -3,7 +3,7 @@ package vn.edu.lanfileshare.common.protocol;
 import java.io.IOException;
 import vn.edu.lanfileshare.common.error.ErrorCode;
 
-/** A recoverable control validation error or a fatal framing/version violation. */
+/** Lỗi kiểm tra message có thể trả về cho client, hoặc lỗi frame/phiên bản buộc phải đóng kết nối. */
 public class ProtocolException extends IOException {
     private final ErrorCode code;
     private final boolean fatal;

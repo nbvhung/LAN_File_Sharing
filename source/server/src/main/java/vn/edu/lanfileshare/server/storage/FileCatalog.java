@@ -4,7 +4,7 @@ import java.io.IOException;
 import java.util.List;
 import vn.edu.lanfileshare.common.model.Messages.FileInfo;
 
-/** TV2 implements this contract. Return completed, immutable file metadata only. */
+/** Hợp đồng cung cấp danh sách file; chỉ trả metadata bất biến của các file đã hoàn tất. */
 @FunctionalInterface
 public interface FileCatalog {
     List<FileInfo> listFiles() throws IOException;

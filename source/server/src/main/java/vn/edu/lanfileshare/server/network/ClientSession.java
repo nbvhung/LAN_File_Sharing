@@ -5,7 +5,7 @@ import java.net.Socket;
 import vn.edu.lanfileshare.common.error.ErrorCode;
 import vn.edu.lanfileshare.common.protocol.*;
 
-/** Owns the only reader and the lifecycle of one accepted TCP socket. */
+/** Mỗi đối tượng quản lý vòng đời một socket client được server nhận; chỉ đối tượng này đọc socket đó. */
 public final class ClientSession implements Runnable {
     private static final System.Logger LOG = System.getLogger(ClientSession.class.getName());
     private final Socket socket;

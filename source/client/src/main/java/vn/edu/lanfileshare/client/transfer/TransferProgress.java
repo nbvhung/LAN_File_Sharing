@@ -2,7 +2,7 @@ package vn.edu.lanfileshare.client.transfer;
 
 import java.time.Duration;
 
-/** Common read-only progress API for a future UI; callbacks are synchronous. */
+/** Thông tin tiến độ chỉ đọc để giao diện theo dõi; callback được gọi trực tiếp trên luồng đang truyền. */
 public interface TransferProgress {
     long bytesTransferred();
 

@@ -6,7 +6,7 @@ import java.util.UUID;
 import vn.edu.lanfileshare.common.protocol.Frame;
 import vn.edu.lanfileshare.common.protocol.FrameCodec;
 
-/** Only ClientSession reads the socket. Services may send through this serialized writer. */
+/** Chỉ ClientSession đọc socket; các dịch vụ gửi phản hồi qua hàm ghi có khóa này để frame không bị trộn. */
 public final class SessionContext {
     private static final System.Logger LOG = System.getLogger(SessionContext.class.getName());
     private long sentBytes, receivedBytes;

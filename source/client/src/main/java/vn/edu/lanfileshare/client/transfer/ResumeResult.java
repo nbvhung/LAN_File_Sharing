@@ -1,5 +1,8 @@
 package vn.edu.lanfileshare.client.transfer;
 
-/** Bytes from fully written/read chunk frames in this attempt, not local hashing or framing. */
+/**
+ * Số byte dữ liệu trong các frame chunk đã gửi hoặc nhận trọn vẹn ở lần thử này, không tính việc hash hay phần đầu
+ * frame.
+ */
 public record ResumeResult<T>(T result, long resumedFromOffset, long payloadBytesThisAttempt) {
 }

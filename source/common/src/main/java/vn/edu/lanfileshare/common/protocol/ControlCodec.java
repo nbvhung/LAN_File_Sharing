@@ -8,6 +8,7 @@ import java.util.UUID;
 import java.lang.reflect.RecordComponent;
 import com.fasterxml.jackson.core.JsonParser;
 
+/** Chuyển message điều khiển giữa đối tượng Java và JSON, đồng thời kiểm tra trường dữ liệu và phiên bản giao thức. */
 public final class ControlCodec {
     private static final ObjectMapper JSON = new ObjectMapper().enable(JsonParser.Feature.STRICT_DUPLICATE_DETECTION)
             .disable(com.fasterxml.jackson.databind.MapperFeature.ALLOW_COERCION_OF_SCALARS)
@@ -118,7 +119,7 @@ public final class ControlCodec {
         }
     }
 
-    /** Read a usable correlation ID even when the rest of a control request is invalid. */
+    /** Lấy requestId để trả lỗi đúng yêu cầu, kể cả khi những trường còn lại của message không hợp lệ. */
     public static UUID requestId(Frame frame) throws IOException {
         JsonNode node = JSON.readTree(frame.payload());
         try {
@@ -132,7 +133,7 @@ public final class ControlCodec {
         }
     }
 
-    /** Local serialization limit; adds no wire message or error code. */
+    /** Báo dữ liệu JSON tạo ra vượt giới hạn cục bộ; không thêm message hay mã lỗi mới vào giao thức. */
     public static final class ControlPayloadTooLargeException extends IOException {
         public ControlPayloadTooLargeException() {
             super("Control message exceeds 65536 bytes");

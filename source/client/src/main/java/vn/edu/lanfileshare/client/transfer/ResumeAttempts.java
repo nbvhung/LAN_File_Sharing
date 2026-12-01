@@ -4,7 +4,10 @@ import java.io.IOException;
 import vn.edu.lanfileshare.client.network.*;
 import vn.edu.lanfileshare.common.error.ErrorCode;
 
-/** A busy old lease may still be draining. Retry only that controlled race, with a finite policy. */
+/**
+ * Phiên cũ có thể chưa nhả quyền sử dụng khi vừa ngắt socket; chỉ thử lại lỗi SERVER_BUSY này với số lần có giới
+ * hạn.
+ */
 final class ResumeAttempts {
     @FunctionalInterface
     interface Attempt<T> {

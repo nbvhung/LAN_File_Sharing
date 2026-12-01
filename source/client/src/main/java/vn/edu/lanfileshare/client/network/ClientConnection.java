@@ -6,7 +6,7 @@ import java.util.UUID;
 import vn.edu.lanfileshare.common.protocol.*;
 import vn.edu.lanfileshare.common.model.Messages.ErrorMessage;
 
-/** Framed I/O usable only inside TcpClient.exchange; the client retains socket ownership. */
+/** Đọc và ghi frame trong một lượt exchange hoặc transfer; TcpClient vẫn chịu trách nhiệm giữ và đóng socket. */
 public final class ClientConnection {
     private final Socket socket;
     private final vn.edu.lanfileshare.common.io.PayloadMetrics metrics;
@@ -35,7 +35,9 @@ public final class ClientConnection {
                         "Invalid FILE_CHUNK payload", true);
             }
             metrics.received(frame);
-            return frame; // Binary chunks have no JSON requestId; the receiver checks transferId and offset.
+            // Chunk là dữ liệu nhị phân nên không có requestId JSON.
+            // Bên nhận sẽ kiểm tra transferId và offset, tức vị trí byte của đoạn dữ liệu này.
+            return frame;
         }
         ControlCodec.validate(frame);
         if (!requestId.equals(ControlCodec.requestId(frame)))

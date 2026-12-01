@@ -1,6 +1,9 @@
 package vn.edu.lanfileshare.client.transfer;
 
-/** Called on the transfer thread. Do not reenter or wait for the same connection from callbacks. */
+/**
+ * Callback chạy trên luồng truyền file; không mở một lượt trao đổi mới hoặc chờ tác vụ khác trên cùng kết nối ngay
+ * trong callback.
+ */
 @FunctionalInterface
 public interface ProgressListener<P extends TransferProgress> {
     void onProgress(P progress);

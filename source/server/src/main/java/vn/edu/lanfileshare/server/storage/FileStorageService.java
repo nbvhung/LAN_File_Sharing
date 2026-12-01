@@ -8,7 +8,7 @@ import vn.edu.lanfileshare.common.model.Messages.FileInfo;
 import vn.edu.lanfileshare.common.model.Messages.FileList;
 import vn.edu.lanfileshare.common.protocol.*;
 
-/** Manages UUID-addressed completed bytes. Has no dependency on sockets or client paths. */
+/** Quản lý file hoàn tất bằng UUID; không phụ thuộc socket và không dùng đường dẫn do client cung cấp. */
 public final class FileStorageService {
     private final StorageConfiguration configuration;
 
@@ -25,7 +25,7 @@ public final class FileStorageService {
         return configuration.completed().resolve(Objects.requireNonNull(fileId).toString());
     }
 
-    /** Opens and verifies the same handle that a download will use; caller owns it. */
+    /** Mở file và kiểm tra chính kênh đọc sẽ dùng để download; bên gọi phải đóng kênh khi dùng xong. */
     public java.nio.channels.FileChannel openCompleted(FileInfo file) throws IOException {
         validateMetadata(file);
         configuration.initialize();
@@ -54,7 +54,7 @@ public final class FileStorageService {
         return configuration.staging().resolve(Objects.requireNonNull(transferId) + ".part");
     }
 
-    /** Upload finalization: no completed UUID slot exists until the part's size/hash are verified. */
+    /** Kiểm tra kích thước và hash của file tải lên trước khi chuyển từ file tạm sang vùng completed theo UUID. */
     public void verifyAndPromote(UUID transferId, FileInfo expected) throws IOException {
         validateMetadata(expected);
         configuration.initialize();
@@ -75,7 +75,10 @@ public final class FileStorageService {
                 .validate(ControlCodec.encode(MessageType.FILE_LIST, new FileList(1, new UUID(0, 0), List.of(file))));
     }
 
-    /** Full hash verification, including same-size modifications; never follows file symlinks. */
+    /**
+     * Tính lại hash toàn file để phát hiện cả thay đổi không làm đổi kích thước; không đi theo liên kết tượng
+     * trưng.
+     */
     public boolean matches(FileInfo file) throws IOException {
         validateMetadata(file);
         configuration.initialize();
@@ -104,7 +107,7 @@ public final class FileStorageService {
         return new FileInfo(id, name, size, HexFormat.of().formatHex(digest.digest()));
     }
 
-    /** Trusted local administration only. Copies bytes before verification; does not publish metadata. */
+    /** Chỉ dùng khi quản trị cục bộ: sao chép file rồi kiểm tra bytes đã lưu; chưa đăng ký file vào catalog. */
     public FileInfo importVerified(Path localFile, String displayName) throws IOException {
         validateMetadata(new FileInfo(new UUID(0, 0), displayName, 0, "0".repeat(64)));
         if (!Files.isRegularFile(localFile, LinkOption.NOFOLLOW_LINKS))
@@ -117,7 +120,7 @@ public final class FileStorageService {
                     OutputStream output = Files.newOutputStream(temporary)) {
                 input.transferTo(output);
             }
-            // Move into a UUID slot, then hash the stored bytes. It remains unpublished until registration.
+            // Chuyển vào vị trí theo UUID rồi hash lại dữ liệu đã lưu; chỉ được công bố sau khi đăng ký catalog.
             Files.move(temporary, completedPath(id), StandardCopyOption.ATOMIC_MOVE);
             return describe(id, displayName);
         } finally {

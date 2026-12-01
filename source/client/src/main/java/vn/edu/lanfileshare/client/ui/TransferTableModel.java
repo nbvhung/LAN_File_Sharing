@@ -3,6 +3,7 @@ package vn.edu.lanfileshare.client.ui;
 import java.util.List;
 import javax.swing.table.AbstractTableModel;
 
+/** Giữ các hàng upload/download cho bảng lịch sử truyền và cập nhật tiến độ của từng hàng. */
 public final class TransferTableModel extends AbstractTableModel {
     private static final String[] COLUMN_NAMES = { "File", "Direction", "Progress", "Status", "Transfer ID" };
 

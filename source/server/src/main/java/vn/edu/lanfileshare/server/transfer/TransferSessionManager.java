@@ -9,7 +9,10 @@ import vn.edu.lanfileshare.common.model.Messages.*;
 import vn.edu.lanfileshare.common.protocol.ProtocolException;
 import vn.edu.lanfileshare.server.storage.StorageConfiguration;
 
-/** Per-transfer lease locks; slow resume verification never holds a global registry lock. */
+/**
+ * Khóa riêng từng transfer để kiểm tra và đổi chủ sở hữu; không giữ khóa toàn bộ danh sách trong lúc kiểm tra file
+ * resume.
+ */
 public final class TransferSessionManager implements AutoCloseable {
     public static final Duration RETENTION = Duration.ofHours(24);
     private static final System.Logger LOG = System.getLogger(TransferSessionManager.class.getName());
@@ -56,7 +59,7 @@ public final class TransferSessionManager implements AutoCloseable {
             if (entries.putIfAbsent(id, new Entry(transfer)) != null)
                 throw new IOException("Transfer ID already registered");
         }
-        // Periodic janitor handles disk sweeps, never perform a global sweep on INIT.
+        // Luồng dọn dẹp chạy định kỳ; không quét hết metadata trên đĩa mỗi khi có yêu cầu khởi tạo transfer.
     }
 
     public boolean owns(ManagedTransfer transfer, UUID owner) {
@@ -81,6 +84,7 @@ public final class TransferSessionManager implements AutoCloseable {
     }
 
     public ManagedTransfer claim(ResumeQuery query, UUID owner) throws IOException {
+        // Chỉ nhận lại phiên đã có trong tiến trình này; không tự khôi phục phiên từ một file JSON trên đĩa.
         Entry entry = entries.get(query.transferId());
         if (entry == null)
             throw missing();
@@ -94,6 +98,7 @@ public final class TransferSessionManager implements AutoCloseable {
                         false);
             if (state.state() == TransferState.COMPLETED || state.state() == TransferState.FAILED)
                 throw new ProtocolException(ErrorCode.TRANSFER_CHANGED, "Transfer is already terminal", false);
+            // Socket cũ phải nhả quyền trước; tránh hai client cùng ghi hoặc điều khiển một transfer.
             if (entry.owner != null)
                 throw new ProtocolException(ErrorCode.SERVER_BUSY, "Transfer is still owned by another connection",
                         false);
@@ -153,7 +158,7 @@ public final class TransferSessionManager implements AutoCloseable {
                 removed++;
             }
         }
-        // Garbage collect only validated, expired local snapshots from earlier processes; never register them.
+        // Chỉ dọn snapshot cũ sau khi kiểm tra hợp lệ và hết hạn; không nạp chúng thành phiên có thể resume.
         configuration.initialize();
         try (var files = Files.newDirectoryStream(configuration.staging(), "*.json")) {
             for (Path file : files) {

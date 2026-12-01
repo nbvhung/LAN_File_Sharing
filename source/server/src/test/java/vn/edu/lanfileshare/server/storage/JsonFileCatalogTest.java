@@ -69,7 +69,8 @@ class JsonFileCatalogTest {
         Files.writeString(metadata(bad), "{broken");
         JsonFileCatalog restarted = new JsonFileCatalog(new FileStorageService(storage.configuration()));
         assertEquals(List.of(good), restarted.listFiles());
-        assertTrue(Files.exists(metadata(bad))); // Preserve diagnostics rather than silently deleting data.
+        assertTrue(Files.exists(metadata(bad))); // Giữ lại metadata hỏng để kiểm tra nguyên nhân, không tự ý xóa dữ
+        // liệu.
     }
 
     @Test

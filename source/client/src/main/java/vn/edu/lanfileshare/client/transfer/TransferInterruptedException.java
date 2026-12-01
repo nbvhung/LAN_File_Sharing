@@ -5,6 +5,7 @@ import java.nio.file.Path;
 import java.util.UUID;
 import vn.edu.lanfileshare.common.model.Messages.Direction;
 
+/** Báo lần truyền bị ngắt nhưng đã có tiến độ để tiếp tục; giữ transferId, checkpoint và offset cho bên gọi. */
 public final class TransferInterruptedException extends IOException {
     private final UUID transferId;
     private final Direction direction;

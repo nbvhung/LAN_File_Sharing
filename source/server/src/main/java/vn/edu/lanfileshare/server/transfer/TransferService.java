@@ -5,7 +5,7 @@ import java.util.UUID;
 import vn.edu.lanfileshare.common.protocol.Frame;
 import vn.edu.lanfileshare.server.network.SessionContext;
 
-/** TV2 implements file operations; dispatcher has already validated the wire payload. */
+/** Hợp đồng xử lý truyền file; dispatcher đã kiểm tra định dạng dữ liệu trước khi gọi dịch vụ. */
 public interface TransferService {
     void handle(SessionContext session, Frame validatedFrame) throws IOException;
 

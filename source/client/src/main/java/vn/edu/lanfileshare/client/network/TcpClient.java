@@ -6,7 +6,7 @@ import java.util.UUID;
 import vn.edu.lanfileshare.common.model.Messages.*;
 import vn.edu.lanfileshare.common.protocol.*;
 
-/** Sequential v1 connection. A failed exchange closes the connection; reconnect explicitly. */
+/** Mỗi kết nối xử lý từng lượt yêu cầu theo thứ tự; gặp lỗi thì đóng socket, muốn dùng tiếp phải kết nối lại. */
 public final class TcpClient implements AutoCloseable {
     private final int timeoutMillis;
     private volatile Socket socket;
@@ -94,7 +94,10 @@ public final class TcpClient implements AutoCloseable {
 
     private boolean exchanging;
 
-    /** Locks the complete multi-frame exchange, preventing v1 pipelining. Callbacks must not reenter. */
+    /**
+     * Giữ khóa trong cả lượt trao đổi nhiều frame để các yêu cầu không chen vào nhau; không bắt đầu exchange hoặc
+     * transfer mới ngay trong callback.
+     */
     public synchronized <T> T exchange(ConnectionOperation<T> operation) throws IOException {
         return perform(operation, false, false);
     }
@@ -143,8 +146,10 @@ public final class TcpClient implements AutoCloseable {
         state = ClientState.DISCONNECTED;
     }
 
-    /** Close the current socket without waiting for an exchange's monitor (desktop stop/close).
-     * The exchange still owns cleanup/state and reports its normal interruption checkpoint. */
+    /**
+     * Đóng socket ngay mà không chờ khóa của lượt trao đổi, dùng khi người dùng ngắt hoặc đóng cửa sổ. Luồng đang
+     * truyền sẽ tự xử lý lỗi, cập nhật trạng thái và lưu checkpoint.
+     */
     public void interruptConnection() throws IOException {
         Socket current = socket;
         if (current != null)

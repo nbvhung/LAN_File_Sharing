@@ -20,7 +20,7 @@ import vn.edu.lanfileshare.server.network.*;
 import vn.edu.lanfileshare.server.storage.*;
 import vn.edu.lanfileshare.server.transfer.*;
 
-/** Real backend + real loopback TCP; only the view is headless, not the networking. */
+/** Backend và TCP localhost đều chạy thật; chỉ thay phần hiển thị bằng view test không cần cửa sổ. */
 class ClientControllerIntegrationTest {
     @TempDir
     Path root;
@@ -156,7 +156,7 @@ class ClientControllerIntegrationTest {
         }
     }
 
-    /** Decorator retains real services; the gate controls exactly which callback loses the socket. */
+    /** Vẫn gọi dịch vụ thật; thêm điểm chặn callback để chủ động chọn thời điểm cắt socket. */
     static final class GateBackend implements ClientBackend {
         final ClientBackend delegate;
         final AtomicReference<Direction> cut = new AtomicReference<>();
@@ -267,8 +267,8 @@ class ClientControllerIntegrationTest {
             assertTrue(running.transfers.sessions().awaitDetached(upload.transferId(), Duration.ofSeconds(5)));
             long sentBefore = client.metrics().sentDataBytes();
             assertEquals(upload.transferredBytes(), sentBefore);
-            // Hold the real server lease on another socket. Exhausted SERVER_BUSY retries
-            // must keep the old row resumable rather than discarding its checkpoint.
+            // Giữ quyền dùng phiên trên một socket khác để các lần hỏi resume đều gặp SERVER_BUSY.
+            // Sau khi hết số lần thử, hàng truyền vẫn phải giữ checkpoint để người dùng có thể resume lại.
             connect(c, view, running.server.port());
             var saved = running.transfers.sessions().snapshot(upload.transferId());
             try (TcpClient owner = new TcpClient(10000)) {

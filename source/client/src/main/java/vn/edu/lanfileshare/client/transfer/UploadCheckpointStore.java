@@ -8,7 +8,7 @@ import vn.edu.lanfileshare.common.error.ErrorCode;
 import vn.edu.lanfileshare.common.model.Messages.FileList;
 import vn.edu.lanfileshare.common.protocol.*;
 
-/** Local caller-owned checkpoints; default temp root never writes into Maven source directories. */
+/** Lưu checkpoint upload ở client; thư mục mặc định nằm trong vùng tạm, không ghi vào thư mục mã nguồn Maven. */
 public final class UploadCheckpointStore {
     private static final ObjectMapper JSON = new ObjectMapper().enable(DeserializationFeature.FAIL_ON_TRAILING_TOKENS)
             .enable(DeserializationFeature.FAIL_ON_MISSING_CREATOR_PROPERTIES)

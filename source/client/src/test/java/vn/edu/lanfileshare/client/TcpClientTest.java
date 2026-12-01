@@ -31,7 +31,7 @@ class TcpClientTest {
             assertTrue(client.listFiles().files().isEmpty());
             client.disconnect();
             assertFalse(client.isConnected());
-            // Abrupt reset while a partial frame is in progress.
+            // Ngắt socket đột ngột khi một frame vẫn chưa được gửi đủ.
             try (Socket abrupt = new Socket("127.0.0.1", port)) {
                 abrupt.setSoLinger(true, 0);
                 abrupt.getOutputStream().write(new byte[] { 0, 0 });

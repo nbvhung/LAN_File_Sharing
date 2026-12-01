@@ -4,7 +4,10 @@ import java.io.IOException;
 import java.util.*;
 import vn.edu.lanfileshare.common.model.Messages.FileInfo;
 
-/** Disk-backed catalog: no scan of completed/ or staging/ can implicitly publish a file. */
+/**
+ * Catalog dựa trên metadata lưu ở đĩa; chỉ có file trong completed hoặc staging thì chưa đủ để tự xuất hiện trong
+ * danh sách.
+ */
 public final class JsonFileCatalog implements FileCatalog {
     private static final System.Logger LOG = System.getLogger(JsonFileCatalog.class.getName());
     private final FileStorageService storage;
@@ -13,7 +16,7 @@ public final class JsonFileCatalog implements FileCatalog {
     public JsonFileCatalog(FileStorageService storage) throws IOException {
         this.storage = Objects.requireNonNull(storage);
         metadata = new JsonMetadataStore(storage.configuration());
-        listFiles(); // Validate persisted entries on startup, without publishing broken records.
+        listFiles(); // Kiểm tra các record đã lưu ngay lúc khởi động, không đưa record hỏng vào danh sách.
     }
 
     @Override
@@ -33,7 +36,7 @@ public final class JsonFileCatalog implements FileCatalog {
         return List.copyOf(result);
     }
 
-    /** Caller supplies metadata for an existing UUID slot, never a path from a network payload. */
+    /** Bên gọi truyền metadata của file theo UUID đã có; không nhận đường dẫn file từ dữ liệu mạng. */
     public void registerCompletedFile(FileInfo file) throws IOException {
         if (!storage.matches(file))
             throw new IOException("Completed file does not match metadata");

@@ -2,6 +2,7 @@ package vn.edu.lanfileshare.client.ui;
 
 import java.util.Locale;
 
+/** Đổi kích thước file và tốc độ từ byte sang chuỗi có đơn vị dễ đọc trên giao diện. */
 public final class UiFormat {
     private static final int BINARY_UNIT_FACTOR = 1024;
     private static final String[] BYTE_UNITS = { "B", "KiB", "MiB", "GiB" };

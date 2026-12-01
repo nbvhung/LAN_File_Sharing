@@ -17,7 +17,7 @@ import vn.edu.lanfileshare.server.network.*;
 import vn.edu.lanfileshare.server.storage.*;
 import vn.edu.lanfileshare.server.transfer.TransferCoordinator;
 
-/** Real UDP/TCP behind the controller. The test view checks every delivery occurs on the EDT. */
+/** Controller dùng UDP và TCP thật; view test kiểm tra mọi cập nhật giao diện đều được chuyển về EDT. */
 class DiscoveryControllerIntegrationTest {
     @TempDir Path root;
     private final List<ClientController> controllers = new ArrayList<>();

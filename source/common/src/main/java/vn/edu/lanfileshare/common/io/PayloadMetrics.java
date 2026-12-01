@@ -3,7 +3,7 @@ package vn.edu.lanfileshare.common.io;
 import java.util.concurrent.atomic.AtomicLong;
 import vn.edu.lanfileshare.common.protocol.*;
 
-/** Counts data bytes in fully written/read FILE_CHUNK frames, excluding framing/UUID/offset/JSON. */
+/** Đếm riêng byte dữ liệu của FILE_CHUNK đã đọc hoặc ghi xong, không tính header, UUID, offset hay JSON. */
 public final class PayloadMetrics {
     private final AtomicLong sent = new AtomicLong(), received = new AtomicLong();
 

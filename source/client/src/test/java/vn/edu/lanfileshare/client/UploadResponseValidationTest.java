@@ -13,7 +13,7 @@ import vn.edu.lanfileshare.client.transfer.*;
 import vn.edu.lanfileshare.common.model.Messages.*;
 import vn.edu.lanfileshare.common.protocol.*;
 
-/** Adversarial real TCP peers test validation; normal uploads use the actual UploadHandler. */
+/** Dùng socket TCP thật trả phản hồi sai để thử validation; upload thông thường vẫn chạy với UploadHandler thật. */
 class UploadResponseValidationTest {
     @TempDir
     Path directory;

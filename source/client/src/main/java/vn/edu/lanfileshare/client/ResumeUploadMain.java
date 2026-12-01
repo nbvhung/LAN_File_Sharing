@@ -5,7 +5,10 @@ import java.util.UUID;
 import vn.edu.lanfileshare.client.network.TcpClient;
 import vn.edu.lanfileshare.client.transfer.*;
 
-/** ResumeUploadMain <transferId> <host> <port> <checkpointDirectory> <maxFileBytes> [sourceFile]. */
+/**
+ * Tiếp tục upload bằng dòng lệnh: ResumeUploadMain <transferId> <host> <port> <checkpointDirectory> <maxFileBytes>
+ * [sourceFile].
+ */
 public final class ResumeUploadMain {
     private ResumeUploadMain() {
     }

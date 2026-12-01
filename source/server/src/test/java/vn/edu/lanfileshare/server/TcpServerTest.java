@@ -13,7 +13,7 @@ import vn.edu.lanfileshare.common.protocol.*;
 class TcpServerTest {
     @Test
     void realSocketsListFilesAndSurviveMalformedPeer() throws Exception {
-        // Initialize the JVM entropy source before starting socket deadlines.
+        // Khởi tạo bộ sinh UUID trước khi tính timeout của socket để lần khởi tạo đầu không làm chậm test.
         UUID.randomUUID();
         RequestDispatcher dispatcher = new RequestDispatcher(List::of, (session, frame) -> fail("Unexpected transfer"));
         ExecutorService executor = Executors.newCachedThreadPool();

@@ -4,6 +4,7 @@ import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import vn.edu.lanfileshare.common.model.Messages.*;
 
+/** Kiểm tra payload theo loại message: chunk dùng codec nhị phân, còn message điều khiển dùng JSON. */
 public final class MessageValidator {
     private MessageValidator() {
     }

@@ -11,7 +11,7 @@ import vn.edu.lanfileshare.common.error.ErrorCode;
 import vn.edu.lanfileshare.common.model.Messages.*;
 import vn.edu.lanfileshare.common.protocol.*;
 
-/** One framed stop-and-wait download, verified before exclusive local publication. */
+/** Nhận từng chunk rồi gửi ACK, kiểm tra file đầy đủ trước khi công bố tại đường dẫn đích. */
 public final class DownloadService {
     private final TcpClient client;
     private final long maxFileBytes;
@@ -27,7 +27,10 @@ public final class DownloadService {
         this.maxFileBytes = maxFileBytes;
     }
 
-    /** destination is the full local filename; existing files/directories/symlinks are rejected. */
+    /**
+     * destination là đường dẫn đầy đủ của file cần lưu; từ chối nếu tại đó đã có file, thư mục hoặc liên kết tượng
+     * trưng.
+     */
     public DownloadResult downloadFile(UUID fileId, Path destination, ProgressListener<DownloadProgress> listener)
             throws IOException {
         Objects.requireNonNull(fileId);
@@ -85,18 +88,21 @@ public final class DownloadService {
                     : DownloadFile.resume(target, ready, requestId);
             report(listener, local.nextOffset(), ready.size(), started,
                     resumed == null ? TransferStatus.INITIALIZED : TransferStatus.RESUMING);
+            // Client là bên nhận download: ACK đầu tiên báo vị trí đã lưu, kể cả khi đang resume.
             acknowledge(connection, requestId, ready.transferId(), local.nextOffset());
             while (local.nextOffset() < ready.size()) {
                 Frame incoming = connection.receive(requestId);
                 if (incoming.type() != MessageType.FILE_CHUNK)
                     throw new IOException("Expected FILE_CHUNK");
                 long offset = local.write(FileChunkCodec.decode(incoming.payload()));
-                // Callback after durable write, before ACK permits a deterministic cancellation at an exact receiver offset.
+                // Gọi callback sau khi ghi dữ liệu và checkpoint, trước khi gửi ACK, để có thể thử ngắt đúng offset
+                // bên nhận đã lưu.
                 if (offset < ready.size())
                     report(listener, offset, ready.size(), started, TransferStatus.TRANSFERRING);
                 acknowledge(connection, requestId, ready.transferId(), offset);
             }
             report(listener, ready.size(), ready.size(), started, TransferStatus.VERIFYING);
+            // Nhận đủ byte vẫn phải hash lại và công bố file an toàn rồi mới báo COMPLETE cho server.
             local.verifyAndPublish();
             connection.send(ControlCodec.encode(MessageType.TRANSFER_COMPLETE, new TransferComplete(1, requestId,
                     ready.transferId(), ready.fileId(), ready.size(), ready.sha256())));

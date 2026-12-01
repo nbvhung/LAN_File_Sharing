@@ -13,7 +13,7 @@ if ($Offline) { $options += '-o' }
 if ($SkipTests) { $options += '-DskipTests' }
 Push-Location -LiteralPath $sourceDir
 try {
-    # Java log messages on stderr must not turn a successful Maven process into a script failure.
+    # Java có thể ghi log ra stderr dù build thành công; vẫn lấy kết quả theo mã thoát của Maven.
     $previousErrorAction = $ErrorActionPreference
     try {
         $ErrorActionPreference = 'Continue'

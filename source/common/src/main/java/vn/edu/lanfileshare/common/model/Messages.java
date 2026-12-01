@@ -4,7 +4,7 @@ import java.util.List;
 import java.util.UUID;
 import vn.edu.lanfileshare.common.error.ErrorCode;
 
-/** Wire DTOs. Every control message carries version and requestId. */
+/** Các kiểu dữ liệu gửi qua mạng; mỗi message điều khiển đều có phiên bản giao thức và requestId. */
 public final class Messages {
     private Messages() {
     }

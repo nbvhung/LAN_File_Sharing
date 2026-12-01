@@ -4,7 +4,7 @@ import java.nio.file.Path;
 import vn.edu.lanfileshare.client.network.TcpClient;
 import vn.edu.lanfileshare.client.transfer.*;
 
-/** CLI: UploadMain <localFile> [host] [port] [maxFileBytes]. */
+/** Upload bằng dòng lệnh: UploadMain <localFile> [host] [port] [maxFileBytes] [checkpointDirectory]. */
 public final class UploadMain {
     private UploadMain() {
     }

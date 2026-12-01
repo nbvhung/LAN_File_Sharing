@@ -5,7 +5,7 @@ import java.util.UUID;
 import vn.edu.lanfileshare.common.error.ErrorCode;
 import vn.edu.lanfileshare.common.model.Messages.ErrorMessage;
 
-/** A valid correlated ERROR response, exposed without parsing exception text. */
+/** Giữ mã lỗi từ phản hồi ERROR đúng request để bên gọi xử lý mà không cần dò nội dung thông báo. */
 public final class ServerResponseException extends IOException {
     private final ErrorCode code;
     private final UUID requestId;
