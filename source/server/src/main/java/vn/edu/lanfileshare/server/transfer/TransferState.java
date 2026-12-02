@@ -1,3 +1,6 @@
 package vn.edu.lanfileshare.server.transfer;
 
-public enum TransferState { INIT, READY, TRANSFERRING, INTERRUPTED, COMPLETED, FAILED }
+/** Trạng thái transfer phía server, dùng để biết phiên đang truyền, đã hoàn tất, bị ngắt hay thất bại. */
+public enum TransferState {
+    INITIALIZED, TRANSFERRING, COMPLETED, INTERRUPTED, FAILED
+}
