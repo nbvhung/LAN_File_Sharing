@@ -61,6 +61,7 @@ public final class DownloadSession implements ManagedTransfer {
     public synchronized Optional<FileChunk> acknowledge(long offset) throws IOException {
         if (terminal())
             throw new ProtocolException(ErrorCode.TRANSFER_CHANGED, "Download is not active", false);
+        // ACK đầu sau resume dùng offset client đã lưu, vì ACK cũ có thể chưa tới server.
         if (!started && resumed && offset >= 0 && offset <= file.size())
             awaitingOffset = offset;
         if (offset != awaitingOffset)

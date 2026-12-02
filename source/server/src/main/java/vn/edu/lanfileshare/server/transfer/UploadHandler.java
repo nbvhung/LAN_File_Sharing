@@ -144,6 +144,7 @@ public final class UploadHandler implements TransferService, AutoCloseable {
         }
         transfer.append(chunk);
         TransferSnapshot progress = transfer.snapshot();
+        // ACK cuối chỉ xác nhận đã ghi đủ byte. COMPLETE còn cần kiểm tra SHA-256 và đăng ký catalog.
         acknowledge(session, progress);
         if (progress.nextOffset() == progress.size())
             finish(session, transfer);
