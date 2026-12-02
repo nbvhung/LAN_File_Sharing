@@ -114,6 +114,7 @@ public final class TransferSession implements ManagedTransfer {
             if (!verified.value(part, nextOffset).equals(prefix))
                 throw changed();
             channel = FileChannel.open(part, StandardOpenOption.WRITE, LinkOption.NOFOLLOW_LINKS);
+            // Hash prefix chỉ xác minh vùng trước nextOffset, nên cắt phần đuôi chưa ghi nhận trước khi ghi tiếp.
             channel.truncate(nextOffset);
             channel.position(nextOffset);
             digest = verified;
